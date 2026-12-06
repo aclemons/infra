@@ -14,7 +14,7 @@
     home: /var/lib/pgsql
 
 - name: Check if postgresql is installed.
-  shell: ls /var/lib/pkgtools/packages/postgresql-*
+  shell: ls /var/lib/pkgtools/packages/postgresql19-*
   changed_when: false
   register: postgresql_install_status
   failed_when: "postgresql_install_status.rc not in [ 0, 2 ]"
@@ -22,7 +22,7 @@
 - name: Install postgresql
   shell: |
     slackroll batch update
-    slackroll batch install postgresql
+    slackroll batch install postgresql19
   when:
     - postgresql_install_status.rc != 0
   become: true
@@ -43,12 +43,12 @@
 
 - name: "Check if postgresql is initialised"
   ansible.builtin.stat:
-    path: "/var/lib/pgsql/14/data/pg_hba.conf"
+    path: "/var/lib/pgsql/19/data/pg_hba.conf"
   register: postgresql_data
 
 - name: "Init postgresql"
   shell: |
-    su postgres -c "initdb -D /var/lib/pgsql/14/data --locale=en_GB.UTF-8"
+    su postgres -c "initdb -D /var/lib/pgsql/19/data --locale=en_GB.UTF-8 --no-data-checksums"
   when: not postgresql_data.stat.exists
   become: true
 
