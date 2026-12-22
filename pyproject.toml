@@ -5,5 +5,5 @@ description = "Infrastructure"
 readme = "README.md"
 requires-python = "==3.14.10"
 dependencies = [
-  "ansible==15.0.0"
+  "ansible==15.1.0"
 ]
