@@ -2,7 +2,7 @@
 # defaults file for searxng
 
 # renovate: datasource=docker depName=searxng/searxng versioning=loose
-searxng_docker_image: searxng/searxng:2026.11.29-ed70399f6@sha256:c9338de16bc4a1357a3bd9f924b7887ebe8419c627670dfcb44fd10a6e7a8cc7
+searxng_docker_image: searxng/searxng:2026.12.22-3293be4ab@sha256:127768789e7e84ea56423af4c2d8c0033907cfa9f77a94a2e7e2789c062e3b89
 
 searxng_secret_key: !vault |
   $ANSIBLE_VAULT;1.1;AES256
