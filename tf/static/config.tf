@@ -15,7 +15,7 @@ terraform {
     }
   }
 
-  required_version = "1.13.13"
+  required_version = "1.13.14"
 }
 
 provider "aws" {
